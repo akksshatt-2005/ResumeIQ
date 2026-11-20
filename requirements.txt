@@ -1,10 +1,6 @@
-
-streamlit
-pandas
-numpy
-scikit-learn
-pymupdf
-sentence-transformers
-matplotlib
-plotly
-pytest
+Flask
+gunicorn
+python-docx
+pypdf
+reportlab
+PyMuPDF
