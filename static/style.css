@@ -1,0 +1,265 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f4fb;
+    color: #29263d;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #7865e8;
+}
+
+.nav-text {
+    color: #77738a;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.tagline {
+    color: #7865e8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #7865e8;
+}
+
+.description {
+    color: #77738a;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.upload-box {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    max-width: 650px;
+    margin: auto;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.upload-icon {
+    font-size: 35px;
+    color: #7865e8;
+}
+
+.upload-box h3 {
+    margin: 15px 0 10px;
+}
+
+.upload-box p {
+    color: #77738a;
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+}
+
+.job-description {
+    text-align: left;
+    margin: 25px 0;
+}
+
+.job-description textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dedbea;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+}
+
+.job-description textarea:focus {
+    border-color: #7865e8;
+}
+
+button {
+    background: #7865e8;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #6551d0;
+}
+
+.message {
+    margin: 20px auto;
+    color: #6551d0;
+    font-weight: bold;
+}
+
+.results {
+    margin-top: 45px;
+}
+
+.results h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.ats-card,
+.result-card,
+.job-match-card {
+    background: white;
+    padding: 28px;
+    margin: 22px 0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.ats-card h3,
+.job-match-card h3 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.ats-score,
+.match-score {
+    font-size: 52px;
+    font-weight: bold;
+    color: #7865e8;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.ats-card p,
+.job-match-card p {
+    text-align: center;
+    color: #77738a;
+}
+
+.ats-card h4,
+.job-match-card h4 {
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.result-card h3 {
+    margin-bottom: 18px;
+    color: #6551d0;
+}
+
+.result-card p {
+    margin: 10px 0;
+}
+
+.results ul {
+    padding-left: 22px;
+    line-height: 1.9;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: #9993a8;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .upload-box,
+    .ats-card,
+    .result-card,
+    .job-match-card {
+        padding: 22px;
+    }
+}
+
+/* Resume Improvement Suggestions */
+
+.suggestions-card {
+    background: white;
+    padding: 28px;
+    margin: 22px 0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    border-left: 5px solid #7865e8;
+}
+
+.suggestions-card h3 {
+    color: #6551d0;
+    margin-bottom: 12px;
+}
+
+.suggestions-card p {
+    color: #77738a;
+    margin-bottom: 15px;
+}
+
+.suggestions-card ul {
+    padding-left: 22px;
+    line-height: 2;
+}
+
+.suggestions-card li {
+    margin-bottom: 5px;
+}

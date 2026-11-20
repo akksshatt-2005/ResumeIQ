@@ -1,0 +1,1508 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1019">
+    <title>ResumeIQ | Career Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1019;
+            --surface: #111927;
+            --surface-raised: #151f30;
+            --line: rgba(151,177,214,.14);
+            --text: #edf3ff;
+            --muted: #91a0b7;
+            --blue: #3987ff;
+            --blue-bright: #65a4ff;
+            --blue-soft: rgba(57,135,255,.13);
+            --green: #50d6a0;
+            --amber: #ffc46b;
+            --radius: 18px;
+            --shadow: 0 24px 70px rgba(0,0,0,.24);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 78% -12%, rgba(38,105,218,.18), transparent 34%),
+                radial-gradient(ellipse at 0% 35%, rgba(30,76,143,.10), transparent 30%),
+                var(--bg);
+            color: var(--text);
+            font-family: "Manrope", Arial, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .topbar {
+            width: min(1160px, calc(100% - 44px));
+            margin: 0 auto;
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            color: white;
+            background: linear-gradient(145deg,#5aa0ff,#1762dc);
+            box-shadow: 0 0 24px rgba(57,135,255,.35);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .brand-iq {
+            color: var(--blue-bright);
+        }
+
+        .top-meta {
+            color: var(--muted);
+            font: 11px "DM Mono", monospace;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: min(1040px, calc(100% - 44px));
+            margin: 0 auto;
+            padding: 68px 0 76px;
+        }
+
+        .hero {
+            position: relative;
+            padding: 12px 0 42px;
+            max-width: 790px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+            color: var(--blue-bright);
+            font: 11px "DM Mono", monospace;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 23px;
+            height: 1px;
+            background: var(--blue);
+            box-shadow: 0 0 10px var(--blue);
+        }
+
+        .hero h1 {
+            max-width: 760px;
+            font-size: clamp(42px,7vw,76px);
+            line-height: 1.06;
+            letter-spacing: -4px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--blue-bright);
+            text-shadow: 0 0 34px rgba(57,135,255,.24);
+        }
+
+        .hero-copy {
+            max-width: 600px;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 25px;
+            color: #b8c6da;
+            font: 11px "DM Mono", monospace;
+            letter-spacing: .6px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 12px rgba(80,214,160,.7);
+        }
+
+        .panel {
+            background: linear-gradient(145deg,rgba(20,31,48,.97),rgba(15,23,36,.98));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 23px 26px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .panel-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .section-index {
+            color: var(--blue-bright);
+            font: 11px "DM Mono", monospace;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            color: var(--text);
+            font-size: 17px;
+            letter-spacing: -.35px;
+            font-weight: 700;
+        }
+
+        h3 {
+            margin: 18px 0 9px;
+            color: #dce8fb;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .panel-body {
+            padding: 26px;
+        }
+
+        .muted,
+        .panel-body > p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .panel-body > p {
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border: 1px solid rgba(57,135,255,.25);
+            border-radius: 999px;
+            color: var(--blue-bright);
+            background: var(--blue-soft);
+            font: 10px "DM Mono", monospace;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 14px 17px;
+            border: 1px solid rgba(57,135,255,.3);
+            border-radius: 12px;
+            background: rgba(57,135,255,.10);
+            color: #cfe2ff;
+            font-size: 13px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #dce7f8;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field-hint {
+            margin-top: 6px;
+            color: #7f91aa;
+            font-size: 11px;
+        }
+
+        input[type="file"],
+        textarea {
+            width: 100%;
+            color: var(--text);
+            background: rgba(7,13,23,.62);
+            border: 1px solid rgba(151,177,214,.2);
+            border-radius: 11px;
+            font: 13px "Manrope", sans-serif;
+            transition: border-color .2s, box-shadow .2s, background .2s;
+        }
+
+        input[type="file"] {
+            padding: 13px;
+        }
+
+        input[type="file"]::file-selector-button {
+            margin-right: 13px;
+            padding: 9px 12px;
+            border: 0;
+            border-radius: 7px;
+            color: #eaf3ff;
+            background: #263c5b;
+            font: 600 11px "Manrope", sans-serif;
+            cursor: pointer;
+        }
+
+        textarea {
+            display: block;
+            min-height: 112px;
+            padding: 14px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        textarea::placeholder {
+            color: #63748c;
+        }
+
+        input[type="file"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(57,135,255,.12);
+            background: rgba(8,16,29,.9);
+        }
+
+        .upload-zone {
+            padding: 23px;
+            border: 1px dashed rgba(83,151,255,.48);
+            border-radius: 14px;
+            background: linear-gradient(120deg,rgba(57,135,255,.08),rgba(57,135,255,.025));
+        }
+
+        .upload-title {
+            margin-bottom: 4px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .upload-subtitle {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .form-divider {
+            height: 1px;
+            margin: 29px 0 24px;
+            background: var(--line);
+        }
+
+        .subsection-heading {
+            margin: 0 0 5px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .subsection-copy {
+            margin-bottom: 14px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .jd-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 0 16px;
+        }
+
+        .submit-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-top: 25px;
+            padding-top: 23px;
+            border-top: 1px solid var(--line);
+        }
+
+        .submit-note {
+            max-width: 390px;
+            color: #7f91aa;
+            font-size: 11px;
+        }
+
+        button,
+        .download-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 0 21px;
+            border: 1px solid rgba(117,174,255,.45);
+            border-radius: 10px;
+            color: white;
+            background: linear-gradient(110deg,#2876ef,#3d91ff);
+            box-shadow: 0 8px 24px rgba(35,112,235,.23);
+            font: 700 12px "Manrope", sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s, filter .2s;
+        }
+
+        button:hover,
+        .download-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 12px 30px rgba(35,112,235,.34);
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--blue-bright);
+            outline-offset: 3px;
+        }
+
+        .arrow {
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        .results-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 54px 0 20px;
+        }
+
+        .results-heading h2 {
+            font-size: 25px;
+            letter-spacing: -1px;
+        }
+
+        .results-heading p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 20px;
+        }
+
+        .result-grid .panel {
+            margin-bottom: 0;
+        }
+
+        .result-grid .panel-body {
+            padding: 22px 24px;
+        }
+
+        .score {
+            margin: 8px 0 12px;
+            color: var(--blue-bright);
+            font-size: 38px;
+            line-height: 1.2;
+            letter-spacing: -2px;
+            font-weight: 800;
+        }
+
+        .score-caption {
+            color: var(--muted);
+            font: 10px "DM Mono", monospace;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .metric-list {
+            margin-top: 14px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(151,177,214,.09);
+            color: #b8c7dc;
+            font-size: 11px;
+        }
+
+        .metric-row:last-child {
+            border-bottom: 0;
+        }
+
+        .metric-row strong {
+            color: #edf3ff;
+            font-weight: 700;
+        }
+
+        .progress {
+            height: 7px;
+            margin: 9px 0 15px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #263449;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg,#2876ef,#65b1ff);
+            box-shadow: 0 0 13px rgba(57,135,255,.4);
+            transition: width 1s ease;
+        }
+
+        ul {
+            padding-left: 19px;
+            color: #b8c7dc;
+        }
+
+        li {
+            margin-bottom: 7px;
+            padding-left: 2px;
+            font-size: 12px;
+        }
+
+        li::marker {
+            color: var(--blue-bright);
+        }
+
+        .passed {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .improve {
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        .empty {
+            color: #7f91aa;
+            font-size: 12px;
+            font-style: italic;
+        }
+
+        .info-pair {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(151,177,214,.09);
+            font-size: 12px;
+        }
+
+        .info-pair:last-child {
+            border-bottom: 0;
+        }
+
+        .info-pair strong {
+            color: #7f91aa;
+            font-weight: 600;
+        }
+
+        .info-pair span {
+            color: #e5efff;
+            overflow-wrap: anywhere;
+        }
+
+        .job-card {
+            margin-top: 15px;
+            padding: 17px;
+            border: 1px solid rgba(151,177,214,.15);
+            border-radius: 13px;
+            background: rgba(7,14,25,.42);
+        }
+
+        .job-card h3 {
+            margin-top: 4px;
+        }
+
+        .best-match {
+            border-color: rgba(80,214,160,.38);
+            background: linear-gradient(120deg,rgba(80,214,160,.09),rgba(7,14,25,.35));
+        }
+
+        .rank {
+            color: var(--blue-bright);
+            font: 10px "DM Mono", monospace;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .job-card .score {
+            font-size: 30px;
+        }
+
+        .skill-columns {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 16px;
+        }
+
+        .skill-columns h3 {
+            margin-top: 18px;
+        }
+
+        .report-note {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-left: 2px solid var(--blue);
+            background: rgba(57,135,255,.07);
+            color: #9eafc7;
+            font-size: 11px;
+        }
+
+        .download-panel {
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 50% 0%,rgba(57,135,255,.17),transparent 65%),
+                linear-gradient(145deg,#14233a,#111927);
+        }
+
+        .download-panel .panel-body {
+            padding: 34px 24px;
+        }
+
+        .download-panel h2 {
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .download-panel p {
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .download-button {
+            margin-top: 3px;
+        }
+
+        footer {
+            width: min(1040px,calc(100% - 44px));
+            margin: 0 auto;
+            padding: 22px 0 32px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: #71829a;
+            font-size: 10px;
+        }
+
+        footer span:last-child {
+            font-family: "DM Mono", monospace;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width:700px) {
+            .container {
+                padding-top: 45px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2.5px;
+            }
+
+            .panel-head {
+                padding: 19px 20px;
+            }
+
+            .panel-body {
+                padding: 20px;
+            }
+
+            .result-grid,
+            .jd-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-heading {
+                align-items: start;
+                flex-direction: column;
+            }
+
+            .submit-row {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .top-meta {
+                font-size: 9px;
+                letter-spacing: .7px;
+            }
+        }
+
+        @media (max-width:430px) {
+            .topbar,
+            .container,
+            footer {
+                width: min(100% - 28px,1040px);
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .topbar {
+                min-height: 66px;
+            }
+
+            .top-meta {
+                max-width: 125px;
+                text-align: right;
+                line-height: 1.5;
+            }
+
+            .panel {
+                border-radius: 14px;
+            }
+
+            .skill-columns {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="topbar">
+        <a class="brand" href="/" aria-label="ResumeIQ home">
+            <span class="brand-mark">R</span>
+            <span>Resume<span class="brand-iq">IQ</span></span>
+        </a>
+
+        <span class="top-meta">CAREER INTELLIGENCE / 01</span>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="eyebrow">Resume analysis platform</div>
+
+            <h1>Your next move<br>starts with <span>clarity.</span></h1>
+
+            <p class="hero-copy">
+                Decode your resume, understand your strengths and see how your skills
+                align with the opportunities you want.
+            </p>
+
+            <div class="hero-note">
+                <span class="live-dot"></span>
+                READY TO ANALYSE YOUR RESUME
+            </div>
+        </section>
+
+        {% if message %}
+        <div class="message" role="status">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <!-- Resume Upload -->
+
+        <section class="panel" id="analyser">
+
+            <div class="panel-head">
+                <div class="panel-title-wrap">
+                    <span class="section-index">01 / INPUT</span>
+                    <h2>Start your analysis</h2>
+                </div>
+
+                <span class="tag">PDF · DOCX · TXT</span>
+            </div>
+
+            <div class="panel-body">
+
+                <p>
+                    Upload your resume to generate an ATS estimate, review your profile
+                    and compare your skills with job descriptions.
+                </p>
+
+                <form action="/upload" method="POST" enctype="multipart/form-data">
+
+                    <div class="upload-zone">
+
+                        <div class="upload-title">Upload your resume</div>
+
+                        <div class="upload-subtitle">
+                            Choose a file from your device. Supported formats: PDF, DOCX or TXT.
+                        </div>
+
+                        <label for="resume">
+                            Resume file <span aria-hidden="true">*</span>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="resume"
+                            name="resume"
+                            accept=".pdf,.docx,.txt"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- Single Job Matching -->
+
+                    <div>
+                        <div class="subsection-heading">
+                            Single job description match
+                        </div>
+
+                        <div class="subsection-copy">
+                            Check your resume against one specific opportunity.
+                        </div>
+
+                        <label for="job_description">
+                            Job description <span class="muted">(optional)</span>
+                        </label>
+
+                        <textarea
+                            id="job_description"
+                            name="job_description"
+                            rows="5"
+                            placeholder="Paste the job description here..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- Multiple Job Matching -->
+
+                    <div>
+                        <div class="subsection-heading">
+                            Compare multiple opportunities
+                        </div>
+
+                        <div class="subsection-copy">
+                            Add up to three job descriptions to see which one aligns
+                            most closely with your current skills.
+                        </div>
+
+                        <div class="jd-grid">
+
+                            <div>
+                                <label for="job_description_1">
+                                    Job description 01
+                                </label>
+
+                                <textarea
+                                    id="job_description_1"
+                                    name="job_description_1"
+                                    rows="5"
+                                    placeholder="Paste the first job description..."
+                                ></textarea>
+                            </div>
+
+                            <div>
+                                <label for="job_description_2">
+                                    Job description 02
+                                </label>
+
+                                <textarea
+                                    id="job_description_2"
+                                    name="job_description_2"
+                                    rows="5"
+                                    placeholder="Paste the second job description..."
+                                ></textarea>
+                            </div>
+
+                            <div>
+                                <label for="job_description_3">
+                                    Job description 03
+                                </label>
+
+                                <textarea
+                                    id="job_description_3"
+                                    name="job_description_3"
+                                    rows="5"
+                                    placeholder="Paste the third job description..."
+                                ></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="submit-row">
+
+                        <p class="submit-note">
+                            Your resume is analysed to provide insights. The ATS score
+                            is a rule-based estimate, not an employer-system result.
+                        </p>
+
+                        <button type="submit">
+                            Analyse my resume <span class="arrow">↗</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+        {% if report %}
+
+        <!-- Results Heading -->
+
+        <div class="results-heading" id="results">
+
+            <div>
+                <div class="eyebrow">Analysis output / 02</div>
+
+                <h2>Your resume intelligence</h2>
+
+                <p>
+                    A structured overview of the information identified in your resume.
+                </p>
+            </div>
+
+            <span class="tag">ANALYSIS COMPLETE</span>
+
+        </div>
+
+        <div class="result-grid">
+
+            <!-- Resume Details -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div class="panel-title-wrap">
+                        <span class="section-index">A1</span>
+                        <h2>Resume profile</h2>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="info-pair">
+                        <strong>Name</strong>
+                        <span>{{ report.resume_details.name or "Not identified" }}</span>
+                    </div>
+
+                    <div class="info-pair">
+                        <strong>Email</strong>
+                        <span>{{ report.resume_details.email or "Not identified" }}</span>
+                    </div>
+
+                    <div class="info-pair">
+                        <strong>Phone</strong>
+                        <span>{{ report.resume_details.phone or "Not identified" }}</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ATS Score -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div class="panel-title-wrap">
+                        <span class="section-index">A2</span>
+                        <h2>ATS resume score</h2>
+                    </div>
+
+                    <span class="tag">RULE-BASED</span>
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="score">
+                        {{ report.ats_score }}<span style="font-size:16px;color:var(--muted)"> / 100</span>
+                    </div>
+
+                    <div class="score-caption">
+                        ResumeIQ compatibility estimate
+                    </div>
+
+                    {% if report.ats_breakdown %}
+
+                    <div class="metric-list">
+
+                        {% for category, score in report.ats_breakdown.items() %}
+
+                        <div class="metric-row">
+                            <span>{{ category.replace("_", " ").title() }}</span>
+                            <strong>{{ score }}</strong>
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% endif %}
+
+                    <div class="report-note">
+                        This is a rule-based ResumeIQ estimate, not a guarantee
+                        of how an employer's ATS will score your resume.
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Skills -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div class="panel-title-wrap">
+                        <span class="section-index">A3</span>
+                        <h2>Technical skills</h2>
+                    </div>
+
+                    <span class="tag">{{ report.skill_count }} IDENTIFIED</span>
+                </div>
+
+                <div class="panel-body">
+
+                    {% if report.skills %}
+
+                    <ul>
+                        {% for skill in report.skills %}
+                        <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    {% else %}
+
+                    <p class="empty">No technical skills identified.</p>
+
+                    {% endif %}
+
+                </div>
+            </section>
+
+            <!-- Education -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div class="panel-title-wrap">
+                        <span class="section-index">A4</span>
+                        <h2>Education</h2>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+
+                    {% if report.education %}
+
+                    <ul>
+                        {% for item in report.education %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    {% else %}
+
+                    <p class="empty">No education details identified.</p>
+
+                    {% endif %}
+
+                </div>
+            </section>
+
+            <!-- Experience -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div class="panel-title-wrap">
+                        <span class="section-index">A5</span>
+                        <h2>Experience</h2>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+
+                    {% if report.experience %}
+
+                    <ul>
+                        {% for item in report.experience %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    {% else %}
+
+                    <p class="empty">No experience details identified.</p>
+
+                    {% endif %}
+
+                </div>
+            </section>
+
+            <!-- Observations -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div class="panel-title-wrap">
+                        <span class="section-index">A6</span>
+                        <h2>Resume observations</h2>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+
+                    <ul>
+                        {% for item in report.observations %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+            </section>
+
+            <!-- Suggestions -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div class="panel-title-wrap">
+                        <span class="section-index">A7</span>
+                        <h2>Improvement suggestions</h2>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+
+                    {% if report.suggestions %}
+
+                    <ul>
+                        {% for suggestion in report.suggestions %}
+                        <li>{{ suggestion }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    {% else %}
+
+                    <p class="empty">No suggestions available.</p>
+
+                    {% endif %}
+
+                </div>
+            </section>
+
+            <!-- Quality Checker -->
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div class="panel-title-wrap">
+                        <span class="section-index">A8</span>
+                        <h2>Resume quality checker</h2>
+                    </div>
+
+                    <span class="tag">QUALITY</span>
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="score">
+                        {{ report.quality_result.quality_score }}<span style="font-size:16px;color:var(--muted)"> / 100</span>
+                    </div>
+
+                    {% for check in report.quality_result.checks %}
+
+                    <div class="metric-row">
+
+                        <span>{{ check.name }}</span>
+
+                        {% if check.status == "Passed" %}
+                        <strong class="passed">{{ check.status }}</strong>
+                        {% else %}
+                        <strong class="improve">{{ check.status }}</strong>
+                        {% endif %}
+
+                    </div>
+
+                    <p class="muted" style="margin-top:6px">
+                        {{ check.details }}
+                    </p>
+
+                    {% endfor %}
+
+                    <h3>Quality improvement tips</h3>
+
+                    <ul>
+                        {% for suggestion in report.quality_result.suggestions %}
+                        <li>{{ suggestion }}</li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Job Role Recommendations -->
+
+        <section class="panel" style="margin-top:20px">
+
+            <div class="panel-head">
+                <div class="panel-title-wrap">
+                    <span class="section-index">A9</span>
+                    <h2>Recommended job roles</h2>
+                </div>
+            </div>
+
+            <div class="panel-body">
+
+                {% if report.job_role_recommendations %}
+
+                <div class="result-grid">
+
+                    {% for role in report.job_role_recommendations %}
+
+                    <div class="job-card">
+
+                        <h3>{{ role.role }}</h3>
+
+                        <div class="score">
+                            {{ role.match_percentage }}%
+                        </div>
+
+                        <div class="score-caption">Skills alignment</div>
+
+                        <h3>Matched skills</h3>
+
+                        <ul>
+                            {% for skill in role.matched_skills %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        </ul>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <p class="empty">No matching job roles identified.</p>
+
+                {% endif %}
+
+            </div>
+        </section>
+
+        <!-- Single Job Match -->
+
+        {% if report.job_match %}
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <div class="panel-title-wrap">
+                    <span class="section-index">B1</span>
+                    <h2>Single job description match</h2>
+                </div>
+
+                <span class="tag">JOB MATCH</span>
+            </div>
+
+            <div class="panel-body">
+
+                <div class="score">
+                    {{ report.job_match.match_percentage }}%
+                </div>
+
+                <div class="progress">
+                    <div
+                        class="progress-fill"
+                        data-width="{{ report.job_match.match_percentage }}"
+                    ></div>
+                </div>
+
+                <div class="skill-columns">
+
+                    <div>
+                        <h3>Matched skills</h3>
+
+                        {% if report.job_match.matched_skills %}
+
+                        <ul>
+                            {% for skill in report.job_match.matched_skills %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        </ul>
+
+                        {% else %}
+
+                        <p class="empty">No matching skills found.</p>
+
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <h3>Missing skills</h3>
+
+                        {% if report.job_match.missing_skills %}
+
+                        <ul>
+                            {% for skill in report.job_match.missing_skills %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        </ul>
+
+                        {% else %}
+
+                        <p class="passed">No missing skills identified!</p>
+
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        {% endif %}
+
+        <!-- Multiple Job Comparison -->
+
+        {% if report.multi_job_comparison and report.multi_job_comparison.comparisons %}
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <div class="panel-title-wrap">
+                    <span class="section-index">B2</span>
+                    <h2>Multiple job comparison</h2>
+                </div>
+
+                <span class="tag">UP TO 3 ROLES</span>
+            </div>
+
+            <div class="panel-body">
+
+                <p>
+                    Compared {{ report.multi_job_comparison.total_jobs_compared }}
+                    job description(s).
+                </p>
+
+                {% if report.multi_job_comparison.best_match %}
+
+                <div class="job-card best-match">
+
+                    <span class="tag" style="color:var(--green);border-color:rgba(80,214,160,.3);background:rgba(80,214,160,.08)">
+                        BEST ALIGNMENT
+                    </span>
+
+                    <h3>
+                        Job description
+                        {{ report.multi_job_comparison.best_match.job_number }}
+                    </h3>
+
+                    <div class="score">
+                        {{ report.multi_job_comparison.best_match.match_percentage }}%
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+                {% for job in report.multi_job_comparison.comparisons %}
+
+                <div class="job-card">
+
+                    <p class="rank">RANK #{{ job.rank }}</p>
+
+                    <h3>Job description {{ job.job_number }}</h3>
+
+                    <div class="score">
+                        {{ job.match_percentage }}%
+                    </div>
+
+                    <div class="progress">
+                        <div
+                            class="progress-fill"
+                            data-width="{{ job.match_percentage }}"
+                        ></div>
+                    </div>
+
+                    <div class="skill-columns">
+
+                        <div>
+                            <h3>Matched skills</h3>
+
+                            {% if job.matched_skills %}
+
+                            <ul>
+                                {% for skill in job.matched_skills %}
+                                <li>{{ skill }}</li>
+                                {% endfor %}
+                            </ul>
+
+                            {% else %}
+
+                            <p class="empty">No matching skills.</p>
+
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <h3>Missing skills</h3>
+
+                            {% if job.missing_skills %}
+
+                            <ul>
+                                {% for skill in job.missing_skills %}
+                                <li>{{ skill }}</li>
+                                {% endfor %}
+                            </ul>
+
+                            {% else %}
+
+                            <p class="passed">No missing skills identified!</p>
+
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                <div class="report-note">
+                    Rankings are based on predefined technical skill keyword matching.
+                </div>
+
+            </div>
+        </section>
+
+        {% endif %}
+
+        <!-- PDF Download -->
+
+        {% if download_url %}
+
+        <section class="panel download-panel">
+
+            <div class="panel-body">
+
+                <div class="eyebrow" style="justify-content:center">
+                    Export / 03
+                </div>
+
+                <h2>Your report is ready.</h2>
+
+                <p>
+                    Keep a copy of your ResumeIQ analysis and review your results
+                    whenever you need them.
+                </p>
+
+                <a href="{{ download_url }}" class="download-button">
+                    Download PDF report <span class="arrow">↓</span>
+                </a>
+
+            </div>
+        </section>
+
+        {% endif %}
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <span>© ResumeIQ — Career intelligence, made clearer.</span>
+        <span>BUILT FOR YOUR NEXT MOVE</span>
+    </footer>
+
+    <script>
+        document.querySelectorAll(".progress-fill").forEach(function(bar) {
+            const width = Number(bar.dataset.width);
+
+            if (Number.isFinite(width)) {
+                bar.style.width = Math.max(0, Math.min(100, width)) + "%";
+            }
+        });
+
+        const resumeInput = document.getElementById("resume");
+
+        if (resumeInput) {
+            resumeInput.addEventListener("change", function() {
+                const uploadTitle = document.querySelector(".upload-title");
+
+                if (this.files && this.files.length && uploadTitle) {
+                    uploadTitle.textContent = this.files[0].name;
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

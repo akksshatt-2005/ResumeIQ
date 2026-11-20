@@ -1,0 +1,10 @@
+
+streamlit
+pandas
+numpy
+scikit-learn
+pymupdf
+sentence-transformers
+matplotlib
+plotly
+pytest

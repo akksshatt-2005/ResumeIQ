@@ -1,0 +1,24 @@
+
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+
+# macOS files
+.DS_Store
+
+# Generated reports
+generated_reports/*
+
+# Uploaded resume data
+data/*
+
+# Editor settings
+.vscode/
