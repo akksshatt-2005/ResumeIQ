@@ -1474,11 +1474,11 @@
 
                         <h3>Matched skills</h3>
 
-                        <ul>
+                        <div class="skill-pills">
                             {% for skill in role.matched_skills %}
-                            <li>{{ skill }}</li>
+                            <span class="skill-pill skill-pill--matched">{{ skill }}</span>
                             {% endfor %}
-                        </ul>
+                        </div>
 
                     </div>
 
@@ -1676,11 +1676,11 @@
 
                             {% if job.matched_skills %}
 
-                            <ul>
+                            <div class="skill-pills">
                                 {% for skill in job.matched_skills %}
-                                <li>{{ skill }}</li>
+                                <span class="skill-pill skill-pill--matched">{{ skill }}</span>
                                 {% endfor %}
-                            </ul>
+                            </div>
 
                             {% else %}
 
@@ -1694,11 +1694,11 @@
 
                             {% if job.missing_skills %}
 
-                            <ul>
+                            <div class="skill-pills">
                                 {% for skill in job.missing_skills %}
-                                <li>{{ skill }}</li>
+                                <span class="skill-pill skill-pill--missing">{{ skill }}</span>
                                 {% endfor %}
-                            </ul>
+                            </div>
 
                             {% else %}
 
