@@ -1,40 +1,109 @@
-
 import re
+
+from skill_extractor import SKILLS
+
+ROLE_SKILL_FALLBACKS = [
+    (
+        ("llm", "generative ai", "genai", "prompt"),
+        [
+            "python", "llm", "prompt engineering", "sft",
+            "machine learning", "nlp", "pytorch", "tensorflow",
+            "rag", "langchain", "hugging face"
+        ]
+    ),
+    (
+        ("ai", "ml", "machine learning", "deep learning"),
+        [
+            "python", "machine learning", "deep learning",
+            "artificial intelligence", "tensorflow", "pytorch",
+            "scikit-learn", "numpy", "pandas", "nlp"
+        ]
+    ),
+    (
+        ("full stack", "full-stack", "fullstack"),
+        [
+            "javascript", "typescript", "react", "node.js",
+            "express.js", "postgresql", "mongodb", "html", "css", "git"
+        ]
+    ),
+    (
+        ("frontend", "front-end", "ui"),
+        [
+            "html", "css", "javascript", "typescript",
+            "react", "tailwind css", "next.js", "git"
+        ]
+    ),
+    (
+        ("backend", "back-end", "api"),
+        [
+            "python", "node.js", "express.js", "sql",
+            "postgresql", "mongodb", "redis", "restful apis", "docker", "git"
+        ]
+    ),
+    (
+        ("data analyst", "analytics", "business intelligence"),
+        [
+            "python", "sql", "excel", "power bi",
+            "tableau", "pandas", "numpy"
+        ]
+    ),
+    (
+        ("data scientist", "data science"),
+        [
+            "python", "sql", "machine learning", "data science",
+            "pandas", "numpy", "scikit-learn"
+        ]
+    ),
+    (
+        ("devops", "cloud", "sre"),
+        [
+            "linux", "bash", "docker", "kubernetes",
+            "aws", "ci/cd", "git", "terraform"
+        ]
+    ),
+    (
+        ("software", "developer", "engineer", "sde", "intern"),
+        [
+            "python", "java", "c++", "javascript",
+            "sql", "git", "github"
+        ]
+    ),
+]
+
 
 def match_job_description(resume_skills, job_description):
 
-    job_description = job_description.lower()
+    job_description_lower = (job_description or "").lower()
 
-    resume_skills = [
-        skill.lower() for skill in resume_skills
-    ]
-
-    all_skills = [
-        "python", "c++", "java", "html", "css",
-        "javascript", "sql", "machine learning",
-        "deep learning", "data science",
-        "flask", "django", "tensorflow",
-        "pytorch", "git", "github", "excel",
-        "power bi", "tableau", "pandas",
-        "numpy", "scikit-learn", "nlp"
-    ]
+    normalized_resume_skills = {
+        skill.lower().strip() for skill in resume_skills
+    }
 
     required_skills = []
 
-    for skill in all_skills:
-        pattern = r"\b" + re.escape(skill) + r"\b"
+    for skill in SKILLS:
+        pattern = r"(?<!\w)" + re.escape(skill) + r"(?!\w)"
+        if re.search(pattern, job_description_lower, re.IGNORECASE):
+            required_skills.append(skill.lower())
 
-        if re.search(pattern, job_description):
-            required_skills.append(skill)
+    # Fallback/expand when user enters a short role title (e.g. "llm intern")
+    # without listing explicit technical skills
+    if len(required_skills) <= 1 and len(job_description_lower.split()) <= 6 and job_description_lower.strip():
+        for keywords, fallback_skills in ROLE_SKILL_FALLBACKS:
+            if any(kw in job_description_lower for kw in keywords):
+                for s in fallback_skills:
+                    if s not in required_skills:
+                        required_skills.append(s)
+                break
 
     matched_skills = [
         skill for skill in required_skills
-        if skill in resume_skills
+        if skill in normalized_resume_skills
     ]
 
     missing_skills = [
         skill for skill in required_skills
-        if skill not in resume_skills
+        if skill not in normalized_resume_skills
     ]
 
     if required_skills:

@@ -73,7 +73,16 @@ SKILLS = [
     "WebSockets",
     "Socket.io",
     "Razorpay",
-    "Stripe"
+    "Stripe",
+    "LLM",
+    "Prompt Engineering",
+    "SFT",
+    "RAG",
+    "LangChain",
+    "Hugging Face",
+    "Fine-tuning",
+    "Transformers",
+    "CI/CD"
 ]
 
 
