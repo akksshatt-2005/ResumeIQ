@@ -1447,7 +1447,7 @@
 
         <!-- PDF Download -->
 
-        {% if download_url %}
+        {% if pdf_base64 or download_url %}
 
         <section class="panel download-panel">
 
@@ -1464,7 +1464,7 @@
                     whenever you need them.
                 </p>
 
-                <a href="{{ download_url }}" class="download-button">
+                <a href="{% if pdf_base64 %}data:application/pdf;base64,{{ pdf_base64 }}{% else %}{{ download_url }}{% endif %}" download="ResumeIQ_Analysis_Report.pdf" class="download-button">
                     Download PDF report <span class="arrow">↓</span>
                 </a>
 

@@ -18,13 +18,13 @@ def test_file_reader():
         # Test TXT file
         file_path = Path(folder) / "resume.txt"
         file_path.write_text(
-            "Jenya Saini\nPython Developer\nSkills: Python, SQL",
+            "Alex Morgan\nPython Developer\nSkills: Python, SQL",
             encoding="utf-8"
         )
 
         result = read_resume_file(file_path)
 
-        assert "Jenya Saini" in result
+        assert "Alex Morgan" in result
         assert "Python" in result
 
         # Test unsupported file

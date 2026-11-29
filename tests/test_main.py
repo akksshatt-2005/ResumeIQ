@@ -13,8 +13,8 @@ from main import analyze_resume
 def test_analyze_resume():
 
     resume = """
-    Name: Jenya Saini
-    Email: jenya@gmail.com
+    Name: Alex Morgan
+    Email: alex@example.com
     Phone: 9876543210
 
     Education:

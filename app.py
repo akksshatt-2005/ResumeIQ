@@ -1,4 +1,5 @@
 
+import base64
 import os
 import sys
 import tempfile
@@ -27,7 +28,7 @@ app = Flask(__name__)
 
 ALLOWED_EXTENSIONS = {"pdf", "docx", "txt"}
 
-REPORT_DIR = os.path.join(BASE_DIR, "generated_reports")
+REPORT_DIR = os.path.join(tempfile.gettempdir(), "resumeiq_reports")
 os.makedirs(REPORT_DIR, exist_ok=True)
 
 generated_reports = {}
@@ -127,10 +128,14 @@ def upload_resume():
 
         generated_reports[report_id] = pdf_path
 
+        with open(pdf_path, "rb") as pdf_file:
+            pdf_base64 = base64.b64encode(pdf_file.read()).decode("ascii")
+
         return render_template(
             "index.html",
             message=f"Analysis completed for {filename}",
             report=report,
+            pdf_base64=pdf_base64,
             download_url=url_for(
                 "download_report",
                 report_id=report_id
