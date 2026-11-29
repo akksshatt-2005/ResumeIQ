@@ -27,6 +27,35 @@ def recommend_job_roles(resume_skills):
             "python", "sql", "machine learning",
             "data science", "pandas", "numpy",
             "scikit-learn"
+        ],
+
+        "Full-Stack Developer": [
+            "javascript", "typescript", "react", "node.js",
+            "express.js", "postgresql", "mongodb", "git",
+            "html", "css", "tailwind css"
+        ],
+
+        "Frontend Developer": [
+            "html", "css", "javascript", "typescript",
+            "react", "vue", "angular", "next.js",
+            "tailwind css", "bootstrap", "figma"
+        ],
+
+        "Backend Developer": [
+            "python", "node.js", "express.js", "java",
+            "sql", "postgresql", "mongodb", "redis",
+            "rest", "docker", "git"
+        ],
+
+        "DevOps Engineer": [
+            "linux", "docker", "kubernetes", "aws",
+            "azure", "gcp", "jenkins", "terraform",
+            "ansible", "bash", "git"
+        ],
+
+        "Mobile App Developer": [
+            "kotlin", "swift", "react", "javascript",
+            "typescript", "firebase", "git"
         ]
     }
 
@@ -61,4 +90,4 @@ def recommend_job_roles(resume_skills):
         reverse=True
     )
 
-    return recommendations[:3]
+    return recommendations[:5]

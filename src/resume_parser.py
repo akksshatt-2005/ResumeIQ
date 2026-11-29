@@ -36,41 +36,111 @@ SECTION_ALIASES = {
         "education",
         "academic background",
         "academic qualification",
-        "qualifications"
+        "academic qualifications",
+        "qualifications",
+        "educational background",
+        "educational qualifications",
+        "academics"
     ],
     "skills": [
         "skills",
         "technical skills",
         "core competencies",
-        "key skills"
+        "key skills",
+        "competencies",
+        "technologies",
+        "tools and technologies",
+        "tools & technologies",
+        "technical proficiencies",
+        "areas of expertise"
     ],
     "experience": [
         "experience",
         "work experience",
         "professional experience",
-        "employment history"
+        "employment history",
+        "work history",
+        "career history",
+        "internship",
+        "internships",
+        "internship experience",
+        "professional background",
+        "relevant experience"
     ],
     "projects": [
         "projects",
         "academic projects",
-        "personal projects"
+        "personal projects",
+        "featured projects",
+        "featured production projects",
+        "key projects",
+        "notable projects",
+        "project work",
+        "side projects",
+        "major projects"
     ],
     "certifications": [
         "certifications",
         "certificates",
-        "licenses"
+        "licenses",
+        "certifications and courses",
+        "certifications & courses",
+        "courses",
+        "training",
+        "training and certifications",
+        "professional certifications",
+        "licenses and certifications",
+        "achievements",
+        "awards",
+        "awards and achievements",
+        "honors",
+        "honors and awards"
     ]
 }
+
+IGNORED_SECTIONS = [
+    "summary",
+    "professional summary",
+    "career summary",
+    "career objective",
+    "objective",
+    "about",
+    "about me",
+    "profile",
+    "personal details",
+    "personal information",
+    "contact",
+    "contact information",
+    "contact details",
+    "references",
+    "declaration",
+    "hobbies",
+    "interests",
+    "hobbies and interests",
+    "extracurricular activities",
+    "extracurricular",
+    "activities",
+    "languages",
+    "websites, portfolios, profiles",
+    "links",
+    "portfolio",
+    "publications",
+    "volunteer",
+    "volunteer experience"
+]
 
 def identify_section(line):
     heading = line.strip().lower()
 
-    # Remove common heading punctuation
-    heading = heading.strip(" :.-")
+    # Remove common heading punctuation and decorators
+    heading = heading.strip(" :.-•|")
 
     for section, aliases in SECTION_ALIASES.items():
         if heading in aliases:
             return section
+
+    if heading in IGNORED_SECTIONS:
+        return "__ignored__"
 
     return None
 
@@ -95,6 +165,10 @@ def extract_sections(resume_text):
             continue
 
         detected_section = identify_section(line)
+
+        if detected_section == "__ignored__":
+            current_section = None
+            continue
 
         if detected_section:
             current_section = detected_section
