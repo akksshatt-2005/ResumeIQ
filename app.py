@@ -115,6 +115,7 @@ def upload_resume():
 
         # Generate downloadable PDF report
         report_id = str(uuid.uuid4())
+        os.makedirs(REPORT_DIR, exist_ok=True)
 
         pdf_path = os.path.join(
             REPORT_DIR,
@@ -126,10 +127,14 @@ def upload_resume():
             pdf_path
         )
 
-        generated_reports[report_id] = pdf_path
-
         with open(pdf_path, "rb") as pdf_file:
             pdf_base64 = base64.b64encode(pdf_file.read()).decode("ascii")
+
+        if os.environ.get("VERCEL"):
+            if os.path.exists(pdf_path):
+                os.remove(pdf_path)
+        else:
+            generated_reports[report_id] = pdf_path
 
         return render_template(
             "index.html",

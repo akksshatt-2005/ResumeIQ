@@ -73,9 +73,7 @@ def identify_section(line):
             return section
 
     return None
-print(identify_section("Technical Skills"))
-print(identify_section("Academic Background"))
-print(identify_section("Hobbies"))
+
 
 def extract_sections(resume_text):
 

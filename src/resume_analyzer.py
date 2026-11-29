@@ -65,7 +65,7 @@ def generate_resume_analysis(
     # Single job description matching
     job_match = None
 
-    if job_description.strip():
+    if job_description and job_description.strip():
         job_match = match_job_description(
             skills,
             job_description

@@ -8,7 +8,7 @@ def compare_multiple_jobs(resume_skills, job_descriptions):
 
     for index, job_description in enumerate(job_descriptions, start=1):
 
-        if not job_description.strip():
+        if not job_description or not job_description.strip():
             continue
 
         match_result = match_job_description(

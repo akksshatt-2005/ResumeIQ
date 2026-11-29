@@ -3,9 +3,8 @@ import string
 def convert_to_lowercase(text):
 
     return text.lower()
-text = "I LOVE PYTHON AND MACHINE LEARNING"
 
-print(convert_to_lowercase(text))
+
 def clean_whitespace(text):
 
     text = re.sub(r"[ \t]+", " ", text)
@@ -34,9 +33,8 @@ def tokenize_text(text):
     )
 
     return tokens
-text = "Python, SQL, Machine Learning and C++"
 
-print(tokenize_text(text))
+
 STOPWORDS = {
     "is", "the", "a", "an", "and",
     "of", "in", "to", "for", "with",

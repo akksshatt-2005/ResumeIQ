@@ -52,13 +52,21 @@ def generate_pdf_report(report, output_path):
 
     story = []
 
+    def _escape_xml(text):
+        return (
+            str(text)
+            .replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+        )
+
     def add_heading(text):
-        story.append(Paragraph(text, heading_style))
+        story.append(Paragraph(_escape_xml(text), heading_style))
 
     def add_item(label, value):
         story.append(
             Paragraph(
-                f"<b>{label}:</b> {value}",
+                f"<b>{_escape_xml(label)}:</b> {_escape_xml(value)}",
                 normal_style
             )
         )

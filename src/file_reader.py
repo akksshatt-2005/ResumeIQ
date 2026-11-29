@@ -14,11 +14,17 @@ def read_resume_file(file_path):
 
     # Read PDF
     if path.suffix.lower() == ".pdf":
-        reader = PdfReader(str(path))
-
         text = ""
-        for page in reader.pages:
-            text += page.extract_text() or ""
+        try:
+            reader = PdfReader(str(path))
+            for page in reader.pages:
+                text += page.extract_text() or ""
+        except Exception:
+            text = ""
+
+        if not text.strip():
+            from pdf_parser import extract_text_from_pdf
+            text = extract_text_from_pdf(path)
 
         return text
 
@@ -34,7 +40,7 @@ def read_resume_file(file_path):
 
     # Read TXT
     elif path.suffix.lower() == ".txt":
-        return path.read_text(encoding="utf-8")
+        return path.read_text(encoding="utf-8", errors="replace")
 
     # Unsupported file
     else:
