@@ -7,6 +7,7 @@ import uuid
 
 from flask import (
     Flask,
+    jsonify,
     render_template,
     request,
     send_file,
@@ -20,6 +21,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(BASE_DIR, "src"))
 
 from file_reader import read_resume_file
+from job_matcher import match_job_description
 from resume_analyzer import generate_resume_analysis
 from pdf_report_generator import generate_pdf_report
 
@@ -163,6 +165,28 @@ def upload_resume():
 
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
+
+
+@app.route("/api/match-job", methods=["POST"])
+def api_match_job():
+    payload = request.get_json(silent=True) or {}
+    skills = payload.get("skills") or []
+    job_descriptions = payload.get("job_descriptions") or []
+
+    combined_jd = "\n".join(
+        str(jd).strip() for jd in job_descriptions if str(jd).strip()
+    )
+
+    if not combined_jd:
+        return jsonify({
+            "match_percentage": 0,
+            "matched_skills": [],
+            "missing_skills": [],
+            "required_skills": []
+        })
+
+    result = match_job_description(skills, combined_jd)
+    return jsonify(result)
 
 
 @app.route("/download/<report_id>")

@@ -716,6 +716,195 @@
             }
         }
 
+        .progress-fill {
+            transition: width .7s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .score {
+            transition: color .45s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .score.score-up {
+            color: var(--green);
+            transform: scale(1.04);
+        }
+
+        .score.score-down {
+            color: var(--amber);
+            transform: scale(0.98);
+        }
+
+        .jd-live-box {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid var(--line);
+        }
+
+        .jd-live-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .jd-live-label {
+            font-family: "DM Mono", monospace;
+            font-size: 11px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .jd-add-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(57, 135, 255, .4);
+            background: rgba(57, 135, 255, .12);
+            color: var(--blue-bright);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s ease, transform .2s ease, border-color .2s ease;
+        }
+
+        .jd-add-btn:hover {
+            background: rgba(57, 135, 255, .22);
+            border-color: var(--blue-bright);
+            transform: translateY(-1px);
+        }
+
+        .jd-entry-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .jd-entry-card {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--surface-raised);
+            border: 1px solid var(--line);
+            animation: skillFadeIn .35s ease both;
+        }
+
+        .jd-entry-meta {
+            font-family: "DM Mono", monospace;
+            font-size: 10px;
+            color: var(--blue-bright);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 4px;
+        }
+
+        .jd-entry-text {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .jd-remove-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: color .2s ease, background .2s ease;
+        }
+
+        .jd-remove-btn:hover {
+            color: var(--amber);
+            background: rgba(255, 196, 107, .12);
+        }
+
+        .jd-add-panel {
+            margin-top: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            animation: skillFadeIn .28s ease both;
+        }
+
+        .jd-add-panel.open {
+            display: flex;
+        }
+
+        .jd-add-panel textarea {
+            width: 100%;
+            min-height: 76px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            resize: vertical;
+        }
+
+        .jd-add-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .jd-apply-btn {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: none;
+            background: var(--blue);
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .jd-apply-btn:hover {
+            background: var(--blue-bright);
+        }
+
+        .jd-cancel-btn {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--muted);
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+
+        @keyframes skillFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-item-animated {
+            animation: skillFadeIn .38s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -1259,9 +1448,7 @@
 
         <!-- Single Job Match -->
 
-        {% if report.job_match %}
-
-        <section class="panel">
+        <section class="panel" id="single-job-match-panel">
 
             <div class="panel-head">
                 <div class="panel-title-wrap">
@@ -1269,19 +1456,54 @@
                     <h2>Single job description match</h2>
                 </div>
 
-                <span class="tag">JOB MATCH</span>
+                <span class="tag" id="jd-live-status">JOB MATCH</span>
             </div>
 
             <div class="panel-body">
 
-                <div class="score">
-                    {{ report.job_match.match_percentage }}%
+                <div class="jd-live-box">
+                    <div class="jd-live-header">
+                        <span class="jd-live-label">Active job description(s)</span>
+                        <button type="button" class="jd-add-btn" id="jd-add-toggle">
+                            <span>+</span> Add job description
+                        </button>
+                    </div>
+
+                    <div class="jd-entry-list" id="jd-entry-list">
+                        {% if report.job_description %}
+                        <div class="jd-entry-card" data-jd-index="0">
+                            <div>
+                                <div class="jd-entry-meta">Job Description 01</div>
+                                <div class="jd-entry-text">{{ report.job_description }}</div>
+                            </div>
+                            <button type="button" class="jd-remove-btn" title="Remove" aria-label="Remove job description">&times;</button>
+                        </div>
+                        {% else %}
+                        <p class="empty" id="jd-empty-hint">No job description added yet. Click <strong>+ Add job description</strong> to test a role or full JD live.</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="jd-add-panel" id="jd-add-panel">
+                        <textarea
+                            id="jd-new-input"
+                            placeholder="Paste another job description or role title (e.g. LLM Intern, Full-Stack Developer)..."
+                        ></textarea>
+                        <div class="jd-add-actions">
+                            <button type="button" class="jd-cancel-btn" id="jd-add-cancel">Cancel</button>
+                            <button type="button" class="jd-apply-btn" id="jd-add-submit">Add &amp; Update Match</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="score" id="jd-match-score" data-score="{{ report.job_match.match_percentage if report.job_match else 0 }}">
+                    {{ report.job_match.match_percentage if report.job_match else 0 }}%
                 </div>
 
                 <div class="progress">
                     <div
                         class="progress-fill"
-                        data-width="{{ report.job_match.match_percentage }}"
+                        id="jd-match-progress"
+                        data-width="{{ report.job_match.match_percentage if report.job_match else 0 }}"
                     ></div>
                 </div>
 
@@ -1290,7 +1512,8 @@
                     <div>
                         <h3>Matched skills</h3>
 
-                        {% if report.job_match.matched_skills %}
+                        <div id="jd-matched-container">
+                        {% if report.job_match and report.job_match.matched_skills %}
 
                         <ul>
                             {% for skill in report.job_match.matched_skills %}
@@ -1303,12 +1526,14 @@
                         <p class="empty">No matching skills found.</p>
 
                         {% endif %}
+                        </div>
                     </div>
 
                     <div>
                         <h3>Missing skills</h3>
 
-                        {% if report.job_match.missing_skills %}
+                        <div id="jd-missing-container">
+                        {% if report.job_match and report.job_match.missing_skills %}
 
                         <ul>
                             {% for skill in report.job_match.missing_skills %}
@@ -1316,19 +1541,22 @@
                             {% endfor %}
                         </ul>
 
-                        {% else %}
+                        {% elif report.job_match %}
 
                         <p class="passed">No missing skills identified!</p>
 
+                        {% else %}
+
+                        <p class="empty">Add a job description above to see missing skills.</p>
+
                         {% endif %}
+                        </div>
                     </div>
 
                 </div>
 
             </div>
         </section>
-
-        {% endif %}
 
         <!-- Multiple Job Comparison -->
 
@@ -1502,6 +1730,199 @@
                 }
             });
         }
+
+        {% if report %}
+        (function() {
+            const resumeSkills = {{ report.skills | tojson }};
+            const initialJd = {{ (report.job_description or "") | tojson }};
+            const jobDescriptions = initialJd ? [initialJd] : [];
+
+            const addToggle = document.getElementById("jd-add-toggle");
+            const addPanel = document.getElementById("jd-add-panel");
+            const newInput = document.getElementById("jd-new-input");
+            const addSubmit = document.getElementById("jd-add-submit");
+            const addCancel = document.getElementById("jd-add-cancel");
+            const entryList = document.getElementById("jd-entry-list");
+            const scoreEl = document.getElementById("jd-match-score");
+            const progressEl = document.getElementById("jd-match-progress");
+            const matchedContainer = document.getElementById("jd-matched-container");
+            const missingContainer = document.getElementById("jd-missing-container");
+            const statusTag = document.getElementById("jd-live-status");
+
+            if (!entryList || !scoreEl || !progressEl) return;
+
+            let currentScore = Number(scoreEl.dataset.score || 0);
+            let animFrame = null;
+
+            function animateScore(fromVal, toVal) {
+                if (animFrame) cancelAnimationFrame(animFrame);
+
+                scoreEl.classList.remove("score-up", "score-down");
+                if (toVal > fromVal) {
+                    scoreEl.classList.add("score-up");
+                } else if (toVal < fromVal) {
+                    scoreEl.classList.add("score-down");
+                }
+
+                const duration = 650;
+                const startTime = performance.now();
+
+                function tick(now) {
+                    const elapsed = now - startTime;
+                    const t = Math.min(1, elapsed / duration);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    const val = Math.round(fromVal + (toVal - fromVal) * eased);
+                    scoreEl.textContent = val + "%";
+
+                    if (t < 1) {
+                        animFrame = requestAnimationFrame(tick);
+                    } else {
+                        currentScore = toVal;
+                        scoreEl.dataset.score = String(toVal);
+                        setTimeout(function() {
+                            scoreEl.classList.remove("score-up", "score-down");
+                        }, 350);
+                    }
+                }
+
+                animFrame = requestAnimationFrame(tick);
+            }
+
+            function renderSkillList(container, skills, emptyText, isPassed) {
+                if (!skills || !skills.length) {
+                    const cls = isPassed ? "passed" : "empty";
+                    container.innerHTML = '<p class="' + cls + ' skill-item-animated">' + emptyText + '</p>';
+                    return;
+                }
+
+                const ul = document.createElement("ul");
+                skills.forEach(function(skill, idx) {
+                    const li = document.createElement("li");
+                    li.className = "skill-item-animated";
+                    li.style.animationDelay = (idx * 35) + "ms";
+                    li.textContent = skill;
+                    ul.appendChild(li);
+                });
+                container.innerHTML = "";
+                container.appendChild(ul);
+            }
+
+            function renderEntryList() {
+                entryList.innerHTML = "";
+                if (!jobDescriptions.length) {
+                    entryList.innerHTML = '<p class="empty" id="jd-empty-hint">No job description added yet. Click <strong>+ Add job description</strong> to test a role or full JD live.</p>';
+                    return;
+                }
+
+                jobDescriptions.forEach(function(jd, idx) {
+                    const card = document.createElement("div");
+                    card.className = "jd-entry-card";
+                    card.dataset.jdIndex = String(idx);
+
+                    const content = document.createElement("div");
+                    const meta = document.createElement("div");
+                    meta.className = "jd-entry-meta";
+                    meta.textContent = "Job Description " + String(idx + 1).padStart(2, "0");
+
+                    const textDiv = document.createElement("div");
+                    textDiv.className = "jd-entry-text";
+                    textDiv.textContent = jd;
+
+                    content.appendChild(meta);
+                    content.appendChild(textDiv);
+
+                    const removeBtn = document.createElement("button");
+                    removeBtn.type = "button";
+                    removeBtn.className = "jd-remove-btn";
+                    removeBtn.title = "Remove";
+                    removeBtn.setAttribute("aria-label", "Remove job description");
+                    removeBtn.innerHTML = "&times;";
+                    removeBtn.addEventListener("click", function() {
+                        jobDescriptions.splice(idx, 1);
+                        renderEntryList();
+                        refreshMatch();
+                    });
+
+                    card.appendChild(content);
+                    card.appendChild(removeBtn);
+                    entryList.appendChild(card);
+                });
+            }
+
+            async function refreshMatch() {
+                if (statusTag) statusTag.textContent = "UPDATING...";
+                try {
+                    const res = await fetch("/api/match-job", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            skills: resumeSkills,
+                            job_descriptions: jobDescriptions
+                        })
+                    });
+                    const data = await res.json();
+                    const nextScore = Number(data.match_percentage || 0);
+
+                    animateScore(currentScore, nextScore);
+                    progressEl.style.width = Math.max(0, Math.min(100, nextScore)) + "%";
+
+                    renderSkillList(
+                        matchedContainer,
+                        data.matched_skills,
+                        "No matching skills found.",
+                        false
+                    );
+                    renderSkillList(
+                        missingContainer,
+                        data.missing_skills,
+                        jobDescriptions.length ? "No missing skills identified!" : "Add a job description above to see missing skills.",
+                        Boolean(jobDescriptions.length)
+                    );
+                } catch (err) {
+                    console.error("Failed to update job match:", err);
+                } finally {
+                    if (statusTag) statusTag.textContent = "JOB MATCH";
+                }
+            }
+
+            // Wire remove button for initial server-rendered card
+            entryList.querySelectorAll(".jd-remove-btn").forEach(function(btn, idx) {
+                btn.addEventListener("click", function() {
+                    jobDescriptions.splice(idx, 1);
+                    renderEntryList();
+                    refreshMatch();
+                });
+            });
+
+            if (addToggle && addPanel && newInput) {
+                addToggle.addEventListener("click", function() {
+                    addPanel.classList.toggle("open");
+                    if (addPanel.classList.contains("open")) {
+                        newInput.focus();
+                    }
+                });
+            }
+
+            if (addCancel && addPanel && newInput) {
+                addCancel.addEventListener("click", function() {
+                    newInput.value = "";
+                    addPanel.classList.remove("open");
+                });
+            }
+
+            if (addSubmit && newInput && addPanel) {
+                addSubmit.addEventListener("click", function() {
+                    const val = newInput.value.trim();
+                    if (!val) return;
+                    jobDescriptions.push(val);
+                    newInput.value = "";
+                    addPanel.classList.remove("open");
+                    renderEntryList();
+                    refreshMatch();
+                });
+            }
+        })();
+        {% endif %}
     </script>
 
 </body>

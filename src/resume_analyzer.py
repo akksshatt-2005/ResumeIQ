@@ -112,6 +112,7 @@ def generate_resume_analysis(
         "observations": observations,
         "ats_score": ats_result["total_score"],
         "ats_breakdown": ats_result["breakdown"],
+        "job_description": job_description.strip() if job_description else "",
         "job_match": job_match,
         "multi_job_comparison": multi_job_comparison,
         "suggestions": suggestions,
