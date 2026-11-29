@@ -1,6 +1,6 @@
 import re
 
-from skill_extractor import SKILLS
+from skill_extractor import extract_skills
 
 ROLE_SKILL_FALLBACKS = [
     (
@@ -79,12 +79,7 @@ def match_job_description(resume_skills, job_description):
         skill.lower().strip() for skill in resume_skills
     }
 
-    required_skills = []
-
-    for skill in SKILLS:
-        pattern = r"(?<!\w)" + re.escape(skill) + r"(?!\w)"
-        if re.search(pattern, job_description_lower, re.IGNORECASE):
-            required_skills.append(skill.lower())
+    required_skills = [s.lower() for s in extract_skills(job_description_lower)]
 
     # Fallback/expand when user enters a short role title (e.g. "llm intern")
     # without listing explicit technical skills

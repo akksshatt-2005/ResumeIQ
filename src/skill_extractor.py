@@ -1,4 +1,3 @@
-
 import re
 
 SKILLS = [
@@ -38,7 +37,6 @@ SKILLS = [
     "GCP",
     "Linux",
     "Bash",
-    "REST",
     "RESTful APIs",
     "GraphQL",
     "Tailwind CSS",
@@ -85,15 +83,48 @@ SKILLS = [
     "CI/CD"
 ]
 
+SKILL_ALIASES = {
+    "HTML": ["HTML", "HTML5"],
+    "CSS": ["CSS", "CSS3"],
+    "JavaScript": ["JavaScript", "JS", "ES6", "ES6+"],
+    "TypeScript": ["TypeScript", "TS"],
+    "Machine Learning": ["Machine Learning", "ML"],
+    "Deep Learning": ["Deep Learning", "DL"],
+    "Artificial Intelligence": ["Artificial Intelligence", "AI", "GenAI", "Gen AI", "Generative AI"],
+    "TensorFlow": ["TensorFlow", "TF"],
+    "Scikit-learn": ["Scikit-learn", "sklearn", "scikit learn"],
+    "React": ["React", "React.js", "ReactJS"],
+    "Node.js": ["Node.js", "NodeJS", "Node"],
+    "Express.js": ["Express.js", "ExpressJS", "Express"],
+    "PostgreSQL": ["PostgreSQL", "Postgres"],
+    "Kubernetes": ["Kubernetes", "K8s"],
+    "AWS": ["AWS", "Amazon Web Services"],
+    "GCP": ["GCP", "Google Cloud", "Google Cloud Platform"],
+    "RESTful APIs": ["RESTful APIs", "RESTful API", "REST API", "REST APIs", "REST"],
+    "Tailwind CSS": ["Tailwind CSS", "Tailwind", "TailwindCSS"],
+    "Vue": ["Vue", "Vue.js", "VueJS"],
+    "Next.js": ["Next.js", "NextJS"],
+    "Prisma": ["Prisma", "Prisma ORM"],
+    "NLP": ["NLP", "Natural Language Processing"],
+    "WebSockets": ["WebSockets", "WebSocket"],
+    "Socket.io": ["Socket.io", "SocketIO"],
+    "LLM": ["LLM", "LLMs", "Large Language Model", "Large Language Models"],
+    "CI/CD": ["CI/CD", "CI CD", "CICD"],
+}
+
 
 def extract_skills(text):
+    if not text:
+        return []
+
     found_skills = []
 
     for skill in SKILLS:
-        pattern = r"(?<!\w)" + re.escape(skill) + r"(?!\w)"
-
-        if re.search(pattern, text, re.IGNORECASE):
-            found_skills.append(skill)
+        aliases = SKILL_ALIASES.get(skill, [skill])
+        for alias in aliases:
+            pattern = r"(?<!\w)" + re.escape(alias) + r"(?!\w)"
+            if re.search(pattern, text, re.IGNORECASE):
+                found_skills.append(skill)
+                break
 
     return found_skills
-
